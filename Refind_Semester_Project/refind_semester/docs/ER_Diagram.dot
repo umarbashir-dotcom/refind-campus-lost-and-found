@@ -1,0 +1,38 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.18, nodesep=0.4, ranksep=1.35, splines=polyline, dpi=180, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#6544D7", fontcolor="#47349A", penwidth=1.5, arrowsize=0.7];
+  reports [label=<
+    <TABLE BORDER="1" COLOR="#CFC9E2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD COLSPAN="2" BGCOLOR="#6544D7"><FONT COLOR="white" POINT-SIZE="13"><B>reports</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F0EBFF"><B>PK  id</B></TD><TD PORT="id" ALIGN="LEFT" BGCOLOR="#F0EBFF">INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">item_name</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">category</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">report_type</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">location</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">incident_date</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">incident_time</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">reporter_name</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">contact</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    </TABLE>
+  >];
+  matches [label=<
+    <TABLE BORDER="1" COLOR="#CFC9E2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD COLSPAN="2" BGCOLOR="#6544D7"><FONT COLOR="white" POINT-SIZE="13"><B>matches</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F0EBFF"><B>PK  id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F0EBFF">INTEGER</TD></TR>
+      <TR><TD PORT="lost" ALIGN="LEFT" BGCOLOR="#F7F5FD"><B>FK, UQ  lost_report_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F7F5FD">INTEGER</TD></TR>
+      <TR><TD PORT="found" ALIGN="LEFT" BGCOLOR="#F7F5FD"><B>FK, UQ  found_report_id</B></TD><TD ALIGN="LEFT" BGCOLOR="#F7F5FD">INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">matched_at</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">claimant_name</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">claimant_contact</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">verification_note</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">claimed_at</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">returned_at</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    </TABLE>
+  >];
+  reports:id:e -> matches:lost:w [label="lost: 1 to 0..1", dir=none];
+  reports:id:e -> matches:found:w [label="found: 1 to 0..1", dir=none];
+}
